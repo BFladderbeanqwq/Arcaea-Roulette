@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcaea 赛博轮盘赌 | Cyber Roulette</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 背景粒子效果 -->
+        <div class="particles"></div>
+        
+        <!-- 主容器 -->
+        <div class="container">
+            <!-- 标题 -->
+            <h1 class="cyber-title">
+                <span class="glitch" data-text="ARCAEA ROULETTE">ARCAEA ROULETTE</span>
+            </h1>
+            
+            <!-- 卡片列表 -->
+            <div class="cards-container">
+                <div 
+                    v-for="(song, index) in songs" 
+                    :key="index"
+                    class="song-card glass-effect"
+                    :class="{ 
+                        active: selectedIndex === index,
+                        danger: song.isDanger 
+                    }"
+                >
+                    <div class="song-name">{{ song.name }}</div>
+                    <div class="song-composer">{{ song.composer }}</div>
+                </div>
+            </div>
+            
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button 
+                    class="spin-button glass-effect" 
+                    @click="spin" 
+                    :disabled="isSpinning"
+                >
+                    <span v-if="!isSpinning">{{ buttonText }}</span>
+                    <span v-else>旋转中...</span>
+                </button>
+            </div>
+            
+            <!-- 结果显示 -->
+            <transition name="fade">
+                <div v-if="result" class="result-display glass-effect" :class="{ danger: result.isDanger }">
+                    <h2>{{ result.isDanger ? '💥 中弹！' : '🎵 安全！' }}</h2>
+                    <p class="result-song">{{ result.name }}</p>
+                    <p class="result-composer">作曲: {{ result.composer }}</p>
+                    <p class="result-subtitle">{{ result.subtitle }}</p>
+                </div>
+            </transition>
+            
+            <!-- 音频播放器 -->
+            <audio ref="audioPlayer" @ended="onAudioEnded"></audio>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
